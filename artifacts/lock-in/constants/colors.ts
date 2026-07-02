@@ -31,6 +31,15 @@ const palette = {
   rose: "#F472B6",
   green: "#34D399",
   red: "#EF4444",
+  // Luxury palette — Obsidian / Charcoal / Gunmetal / Titanium + Champagne Gold / White Gold / Platinum / Deep Emerald
+  obsidian: "#0A0908",
+  charcoalStone: "#151311",
+  gunmetal: "#1E1C1A",
+  titanium: "#2A2825",
+  champagneGold: "#D4AF37",
+  whiteGold: "#F4E4B0",
+  platinum: "#C9CCCE",
+  deepEmerald: "#0E4D3C",
 };
 
 const colors = {

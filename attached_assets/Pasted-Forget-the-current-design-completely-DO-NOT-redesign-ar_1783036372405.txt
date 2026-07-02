@@ -1,0 +1,299 @@
+Forget the current design completely.
+
+DO NOT redesign around the existing layout.
+
+Delete every component and create an entirely new visual identity.
+
+I don't want another boring fintech dashboard.
+
+I DO NOT WANT:
+- Plain black background
+- Giant circular progress rings
+- Generic glass cards
+- Neon cyberpunk
+- Standard dashboard grids
+- TradingView clone
+- Generic fintech UI
+
+I want something nobody has seen before.
+
+==================================================
+THEME
+==================================================
+
+The application should feel like entering a secret luxury headquarters.
+
+Imagine a billionaire private trading room.
+
+Apple would build it this way.
+
+Not flashy.
+
+Not gaming.
+
+Not cyberpunk.
+
+Pure luxury.
+
+Imagine walking into:
+
+• Rolls Royce interior
+• Aston Martin cockpit
+• Louis Vuitton boutique
+• Four Seasons Penthouse
+• Private investment office
+• Modern Japanese architecture
+• Luxury hotel lobby
+• Museum design
+
+Everything should feel expensive.
+
+==================================================
+BACKGROUND
+==================================================
+
+NO SOLID BLACK.
+
+Create an artistic animated environment.
+
+Examples
+
+Option 1
+Dark marble texture with subtle gold veins.
+
+Option 2
+Luxury black stone.
+
+Option 3
+Brushed obsidian metal.
+
+Option 4
+Deep space with elegant moving stars.
+
+Option 5
+Black sand with moving light.
+
+Option 6
+Smoky luxury environment.
+
+Option 7
+Dark liquid flowing slowly.
+
+Option 8
+Moving silk fabric.
+
+Option 9
+Premium leather texture.
+
+Option 10
+Abstract architectural walls.
+
+The background should feel like a luxury interior.
+
+Not a website background.
+
+==================================================
+DEPTH
+==================================================
+
+Everything should exist in layers.
+
+Background
+
+↓
+
+Architecture
+
+↓
+
+Light
+
+↓
+
+Floating panels
+
+↓
+
+Content
+
+↓
+
+Glass reflections
+
+↓
+
+Particles
+
+↓
+
+Cursor lighting
+
+Nothing should look flat.
+
+==================================================
+HOME SCREEN
+==================================================
+
+Instead of a dashboard...
+
+Create a cinematic landing experience.
+
+Large premium hero.
+
+Beautiful greeting.
+
+Animated profile.
+
+Mission title.
+
+Luxury typography.
+
+Floating widgets.
+
+Everything breathing with life.
+
+==================================================
+INFORMATION
+==================================================
+
+Instead of putting everything inside boxes...
+
+Blend information naturally.
+
+Some numbers can float.
+
+Some cards overlap.
+
+Some elements are transparent.
+
+Some use edge lighting.
+
+Everything should feel designed by artists.
+
+==================================================
+VISUAL EFFECTS
+==================================================
+
+Soft sunlight entering from the side.
+
+Moving shadows.
+
+Luxury reflections.
+
+Glass distortion.
+
+Real depth.
+
+Ambient lighting.
+
+Volumetric light.
+
+Moving dust.
+
+Tiny particles.
+
+Soft bloom.
+
+Lens reflections.
+
+Nothing should look fake.
+
+==================================================
+MOTION
+==================================================
+
+Every animation should feel cinematic.
+
+No cheap hover animations.
+
+Use
+
+Weight
+
+Momentum
+
+Spring physics
+
+Organic movement
+
+Parallax
+
+Camera movement
+
+Breathing UI
+
+Floating motion
+
+==================================================
+COLORS
+==================================================
+
+Primary
+
+Obsidian Black
+
+Charcoal Stone
+
+Gunmetal
+
+Dark Titanium
+
+Accent
+
+Champagne Gold
+
+White Gold
+
+Platinum
+
+Deep Emerald
+
+Avoid bright neon.
+
+==================================================
+TYPOGRAPHY
+==================================================
+
+Luxury fashion typography.
+
+Large spacing.
+
+Editorial style.
+
+Minimal.
+
+Elegant.
+
+==================================================
+FINAL GOAL
+==================================================
+
+I do NOT want a dashboard.
+
+I want an experience.
+
+Users should feel like they entered the operating system of a billionaire hedge fund.
+
+Every page should look like concept art.
+
+Every animation should feel cinematic.
+
+Every screen should deserve to be framed.
+
+If someone sees one screenshot, they should instantly recognize this app because it looks unlike every trading app on the market.
+
+Design quality target:
+
+Apple Vision Pro
+Bang & Olufsen
+Porsche Digital Cockpit
+Louis Vuitton
+Rolls Royce
+Notion AI
+Arc Browser
+Linear
+Nothing OS
+
+Do not copy any existing app.
+
+Invent a completely new design language.
