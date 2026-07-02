@@ -62,6 +62,13 @@ interface FormState {
   takeProfit: string;
   result: JournalResult;
   pnl: string;
+  riskPercent: string;
+  executionRating: number;
+  psychologyRating: number;
+  setupRating: number;
+  lessonsLearned: string;
+  tags: string[];
+  mood: string;
   notes: string;
   screenshots: string[];
 }
@@ -74,9 +81,19 @@ const EMPTY_FORM: FormState = {
   takeProfit: "",
   result: "win",
   pnl: "",
+  riskPercent: "",
+  executionRating: 0,
+  psychologyRating: 0,
+  setupRating: 0,
+  lessonsLearned: "",
+  tags: [],
+  mood: "",
   notes: "",
   screenshots: [],
 };
+
+const MOOD_OPTIONS = ["🔥", "😌", "😐", "😤", "😰", "🤯"];
+const TAG_OPTIONS = ["Revenge Trade", "FOMO", "Overleveraged", "Patient", "Disciplined", "Chased Entry", "Perfect Setup", "News Impact"];
 
 interface JournalModalProps {
   visible: boolean;
@@ -122,6 +139,13 @@ export default function JournalModal({ visible, date, onClose }: JournalModalPro
       takeProfit: entry.takeProfit,
       result: entry.result,
       pnl: String(entry.pnl),
+      riskPercent: entry.riskPercent ?? "",
+      executionRating: entry.executionRating ?? 0,
+      psychologyRating: entry.psychologyRating ?? 0,
+      setupRating: entry.setupRating ?? 0,
+      lessonsLearned: entry.lessonsLearned ?? "",
+      tags: entry.tags ?? [],
+      mood: entry.mood ?? "",
       notes: entry.notes,
       screenshots: entry.screenshots,
     });
@@ -191,6 +215,13 @@ export default function JournalModal({ visible, date, onClose }: JournalModalPro
       takeProfit: form.takeProfit.trim(),
       result: form.result,
       pnl: isNaN(pnlNum) ? 0 : pnlNum,
+      riskPercent: form.riskPercent.trim(),
+      executionRating: form.executionRating,
+      psychologyRating: form.psychologyRating,
+      setupRating: form.setupRating,
+      lessonsLearned: form.lessonsLearned.trim(),
+      tags: form.tags,
+      mood: form.mood,
       notes: form.notes.trim(),
       screenshots: form.screenshots,
     };
@@ -269,6 +300,7 @@ export default function JournalModal({ visible, date, onClose }: JournalModalPro
                           {entry.result.toUpperCase()}
                         </Text>
                       </View>
+                      {entry.mood ? <Text style={styles.moodEmoji}>{entry.mood}</Text> : null}
                     </View>
                     <Text style={[styles.entryPnl, { color: entry.pnl >= 0 ? GREEN : RED }]}>
                       {entry.pnl > 0 ? "+" : ""}{entry.pnl.toFixed(2)}
@@ -419,6 +451,106 @@ export default function JournalModal({ visible, date, onClose }: JournalModalPro
               </View>
             </View>
 
+            <View style={styles.rowGroup}>
+              <View style={[styles.fieldGroup, { flex: 1 }]}>
+                <Text style={[styles.fieldLabel, { color: colors.mutedForeground }]}>RISK %</Text>
+                <TextInput
+                  value={form.riskPercent}
+                  onChangeText={(v) => setForm((f) => ({ ...f, riskPercent: v }))}
+                  placeholder="1.0"
+                  placeholderTextColor="#3A3A55"
+                  keyboardType="decimal-pad"
+                  style={[styles.input, { color: colors.foreground, borderColor: "#1E1E35", backgroundColor: "#0C0C18" }]}
+                />
+              </View>
+              <View style={[styles.fieldGroup, { flex: 1 }]}>
+                <Text style={[styles.fieldLabel, { color: colors.mutedForeground }]}>MOOD</Text>
+                <View style={styles.moodRow}>
+                  {MOOD_OPTIONS.map((m) => (
+                    <Pressable
+                      key={m}
+                      onPress={() => setForm((f) => ({ ...f, mood: f.mood === m ? "" : m }))}
+                      style={[
+                        styles.moodBtn,
+                        { borderColor: form.mood === m ? GOLD : "#1E1E35", backgroundColor: form.mood === m ? GOLD + "20" : "#0C0C18" },
+                      ]}
+                    >
+                      <Text style={styles.moodEmoji}>{m}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+              </View>
+            </View>
+
+            {(
+              [
+                { key: "executionRating", label: "EXECUTION RATING" },
+                { key: "psychologyRating", label: "PSYCHOLOGY RATING" },
+                { key: "setupRating", label: "SETUP QUALITY RATING" },
+              ] as const
+            ).map(({ key, label }) => (
+              <View key={key} style={styles.fieldGroup}>
+                <Text style={[styles.fieldLabel, { color: colors.mutedForeground }]}>{label}</Text>
+                <View style={styles.starRow}>
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <Pressable
+                      key={n}
+                      onPress={() =>
+                        setForm((f) => ({ ...f, [key]: f[key] === n ? 0 : n }))
+                      }
+                      hitSlop={6}
+                    >
+                      <Feather
+                        name="star"
+                        size={22}
+                        color={n <= form[key] ? GOLD : "#2A2A40"}
+                        style={n <= form[key] ? styles.starFilled : undefined}
+                      />
+                    </Pressable>
+                  ))}
+                </View>
+              </View>
+            ))}
+
+            <View style={styles.fieldGroup}>
+              <Text style={[styles.fieldLabel, { color: colors.mutedForeground }]}>TAGS</Text>
+              <View style={styles.tagWrap}>
+                {TAG_OPTIONS.map((tag) => {
+                  const active = form.tags.includes(tag);
+                  return (
+                    <Pressable
+                      key={tag}
+                      onPress={() =>
+                        setForm((f) => ({
+                          ...f,
+                          tags: active ? f.tags.filter((t) => t !== tag) : [...f.tags, tag],
+                        }))
+                      }
+                      style={[
+                        styles.tagChip,
+                        { borderColor: active ? GOLD : "#1E1E35", backgroundColor: active ? GOLD + "1F" : "#0C0C18" },
+                      ]}
+                    >
+                      <Text style={[styles.tagChipText, { color: active ? GOLD : colors.mutedForeground }]}>{tag}</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+
+            <View style={styles.fieldGroup}>
+              <Text style={[styles.fieldLabel, { color: colors.mutedForeground }]}>LESSONS LEARNED</Text>
+              <TextInput
+                value={form.lessonsLearned}
+                onChangeText={(v) => setForm((f) => ({ ...f, lessonsLearned: v }))}
+                placeholder="What will you do differently next time?"
+                placeholderTextColor="#3A3A55"
+                multiline
+                numberOfLines={3}
+                style={[styles.textArea, { color: colors.foreground, borderColor: "#1E1E35", backgroundColor: "#0C0C18" }]}
+              />
+            </View>
+
             <View style={styles.fieldGroup}>
               <Text style={[styles.fieldLabel, { color: colors.mutedForeground }]}>NOTES / EMOTIONS / MISTAKES</Text>
               <TextInput
@@ -537,6 +669,14 @@ const styles = StyleSheet.create({
   rowGroup: { flexDirection: "row", gap: 10 },
   segmentRow: { flexDirection: "row", gap: 8 },
   segmentBtn: { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: 12, borderRadius: 10, borderWidth: 1 },
+  moodRow: { flexDirection: "row", gap: 6 },
+  moodBtn: { width: 36, height: 44, borderRadius: 10, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  moodEmoji: { fontSize: 16 },
+  starRow: { flexDirection: "row", gap: 8 },
+  starFilled: { shadowColor: "#F0C040", shadowOpacity: 0.8, shadowRadius: 4, shadowOffset: { width: 0, height: 0 } },
+  tagWrap: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  tagChip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, borderWidth: 1 },
+  tagChipText: { fontSize: 11, fontFamily: "Inter_500Medium" },
   segmentText: { fontSize: 11, fontFamily: "Inter_700Bold", letterSpacing: 0.5 },
   thumbWrap: { position: "relative" },
   thumbLarge: { width: 72, height: 72, borderRadius: 10 },

@@ -52,6 +52,13 @@ export interface JournalEntry {
   takeProfit: string;
   result: JournalResult;
   pnl: number;
+  riskPercent: string;
+  executionRating: number; // 1-5
+  psychologyRating: number; // 1-5
+  setupRating: number; // 1-5
+  lessonsLearned: string;
+  tags: string[];
+  mood: string; // emoji
   notes: string;
   screenshots: string[]; // local URIs
   createdAt: number;
@@ -385,7 +392,16 @@ function mergeWithDefaults(parsed: Partial<AppData>): AppData {
         : defaultData.goals,
     bodyStats: { ...defaultData.bodyStats, ...(parsed.bodyStats ?? {}) },
     prayerToday: { ...defaultData.prayerToday, ...(parsed.prayerToday ?? {}) },
-    journalEntries: parsed.journalEntries ?? [],
+    journalEntries: (parsed.journalEntries ?? []).map((e) => ({
+      ...e,
+      riskPercent: e.riskPercent ?? "",
+      executionRating: e.executionRating ?? 0,
+      psychologyRating: e.psychologyRating ?? 0,
+      setupRating: e.setupRating ?? 0,
+      lessonsLearned: e.lessonsLearned ?? "",
+      tags: e.tags ?? [],
+      mood: e.mood ?? "",
+    })),
   };
 }
 

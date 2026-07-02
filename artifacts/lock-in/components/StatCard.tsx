@@ -29,7 +29,8 @@ export default function StatCard({
         styles.card,
         {
           backgroundColor: colors.card,
-          borderColor: colors.border,
+          borderColor: accentColor + "2A",
+          shadowColor: accentColor,
         },
         small && styles.cardSmall,
       ]}
@@ -67,6 +68,10 @@ const styles = StyleSheet.create({
     padding: 14,
     alignItems: "center",
     flex: 1,
+    shadowOpacity: 0.35,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 3,
   },
   cardSmall: {
     padding: 10,

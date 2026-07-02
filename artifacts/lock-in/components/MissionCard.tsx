@@ -98,7 +98,7 @@ export default function MissionCard({ goal }: { goal: Goal }) {
   const displayProgress = config.computeProgress(inputVal);
 
   return (
-    <View style={[styles.card, { backgroundColor: "#0F0F1C", borderColor: catColor + "30", borderLeftColor: catColor }]}>
+    <View style={[styles.card, { backgroundColor: "#0F0F1C", borderColor: catColor + "30", borderLeftColor: catColor, shadowColor: catColor }]}>
       <Pressable
         onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); setExpanded((e) => !e); }}
         style={styles.header}
@@ -166,7 +166,7 @@ export default function MissionCard({ goal }: { goal: Goal }) {
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 14, borderWidth: 1, borderLeftWidth: 3, padding: 14, marginBottom: 10 },
+  card: { borderRadius: 14, borderWidth: 1, borderLeftWidth: 3, padding: 14, marginBottom: 10, shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
   header: { flexDirection: "row", alignItems: "center", marginBottom: 10 },
   iconWrap: { width: 34, height: 34, borderRadius: 8, alignItems: "center", justifyContent: "center", marginRight: 10 },
   titleWrap: { flex: 1 },
