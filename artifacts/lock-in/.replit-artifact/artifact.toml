@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "LOCK IN: 180 Days"
+version = "1.0.0"
+id = "artifacts/lock-in"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 25090
+
+[services.development]
+run = "pnpm --filter @workspace/lock-in run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lock-in", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/lock-in", "run", "serve" ]
+
+[services.env]
+PORT = "25090"
+BASE_PATH = "/"

@@ -1,45 +1,49 @@
-# [Project name]
+# LOCK IN: 180 Days
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A premium, cinematic Expo life-tracking app for a 180-day personal transformation challenge — trading discipline, physical health, and spiritual practice tracked in one command center, with a full trading calendar/journal (screenshots, PnL, win/loss) at its core.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Expo app lives in `artifacts/lock-in` (workflow: `artifacts/lock-in: expo`, port from `$PORT`)
+- `pnpm --filter @workspace/lock-in run typecheck` — typecheck the app
+- Fully local persistence: AsyncStorage (+ localStorage on web) and `expo-file-system` for screenshots — no backend/DB. Per-device install = natural per-user data isolation via a generated `userId`.
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Expo SDK 54, expo-router, React Native 0.81
+- State: React Context (`context/AppContext.tsx`) backed by AsyncStorage, scoped per generated `userId`
+- Images: `expo-image-picker` + `expo-file-system/legacy` (copies picked images into a permanent app document directory so they survive refresh/restart)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `context/AppContext.tsx` — single source of truth: profile, day counter, trade stats, journal entries (CRUD), persistence/migration logic
+- `components/TradingCalendar.tsx` — month calendar aggregating journal entries by day (PnL, win/loss/BE color coding)
+- `components/JournalModal.tsx` — trade journal entry form (screenshots, pair, direction, entry/SL/TP, result, PnL, notes) opened by tapping a calendar day
+- `app/(tabs)/trading.tsx` — Trading Command Center screen, hosts the calendar + journal modal
+- `app/(tabs)/index.tsx` — Mission Control dashboard, reads `data.currentDay`/`data.journalEntries` directly so it updates live on any change
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- **Day counter is always derived, never stored as a mutable counter.** `currentDay = floor((today - startDate) / 1 day) + 1`, recomputed on every load/save and every 60s while the app is open — this permanently fixes the "day resets/gets stuck" bug class.
+- **No backend.** Chosen deliberately: this app has no login/sharing requirement, so per-device local storage (AsyncStorage + FileSystem) gives correct per-user isolation for free and avoids infra complexity.
+- Legacy (pre-user-scoped) AsyncStorage keys are migrated on first load into the new user-scoped key, so existing installs don't lose data.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Mission Control dashboard: day/streak/consistency ring, live trading + journal stats, quick actions (check-in, AI coach, ranks)
+- Trading Command Center: win/loss logger, backtest timer, funded-accounts tracker, and a full trading calendar journal (tap a day → log trades with screenshots, pair, buy/sell, entry/SL/TP, result, PnL, notes/emotions)
+- Spirit and Body tabs: prayer/Quran tracking, weight/workout tracking
+- Goals/Missions tab and Achievements/Ranks screen
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+_None recorded yet._
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- `@expo/vector-icons` Feather icon name types are not callable in this SDK/TS combo — use `React.ComponentProps<typeof Feather>["name"]`, not `Parameters<typeof Feather>["0"]["name"]`, when typing an icon-name prop.
 
 ## Pointers
 
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- See the `expo` skill for Expo-specific conventions (no `uuid` package, keyboard-controller for forms, testID conventions, etc.)

@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "LOCK IN: 180 Days",
+    "slug": "lock-in",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "lock-in",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#080810"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "LOCK IN needs access to your photos so you can attach trade screenshots to your journal entries.",
+        "NSCameraUsageDescription": "LOCK IN needs access to your camera so you can capture trade screenshots directly into your journal."
+      }
+    },
+    "android": {
+      "softwareKeyboardLayoutMode": "pan",
+      "permissions": ["READ_EXTERNAL_STORAGE", "CAMERA"]
+    },
+    "web": {
+      "favicon": "./assets/images/icon.png",
+      "backgroundColor": "#080810",
+      "themeColor": "#F0C040",
+      "name": "LOCK IN: 180 Days",
+      "shortName": "LOCK IN",
+      "description": "Your personal mission control system. 180 days to transform everything.",
+      "display": "standalone",
+      "orientation": "portrait",
+      "startUrl": "/"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "origin": "https://replit.com/"
+        }
+      ],
+      "expo-font",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
