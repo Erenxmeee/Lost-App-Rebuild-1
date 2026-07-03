@@ -5,6 +5,7 @@ import React, { useEffect, useRef } from "react";
 import { Animated, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Defs, LinearGradient as SvgGrad, Polyline, Stop, Circle } from "react-native-svg";
+import LuxuryBackground from "@/components/LuxuryBackground";
 import { useApp } from "@/context/AppContext";
 import { useColors } from "@/hooks/useColors";
 
@@ -126,7 +127,8 @@ export default function BodyScreen() {
   }
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background }]}>
+    <View style={[styles.root, { backgroundColor: "#0A0908" }]}>
+      <LuxuryBackground />
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
         {Array.from({ length: 28 }, (_, i) => (
           <View key={i} style={[styles.scanLine, { top: i * 34 }]} />

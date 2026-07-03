@@ -1,2 +1,3 @@
 - [Expo Feather icon typing](expo-feather-icon-typing.md) — use `React.ComponentProps<typeof Feather>["name"]`, not `Parameters<typeof Feather>[...]`, on this SDK54/TS combo.
 - [Local-only per-user day counter](local-day-counter-pattern.md) — derive "current day N" from a stored start date, never a mutable counter, to avoid reset/drift bugs.
+- [Lock In luxury background rollout](lock-in-luxury-background.md) — `LuxuryBackground` must be mounted per-screen, not once at root; screens paint their own opaque bg first.

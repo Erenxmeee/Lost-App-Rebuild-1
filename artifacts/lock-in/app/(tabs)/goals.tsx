@@ -9,6 +9,7 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import LuxuryBackground from "@/components/LuxuryBackground";
 import MissionCard from "@/components/MissionCard";
 import { useApp } from "@/context/AppContext";
 import { useColors } from "@/hooks/useColors";
@@ -34,7 +35,8 @@ export default function GoalsScreen() {
     data.goals.reduce((sum, g) => sum + g.progress, 0) / data.goals.length;
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background }]}>
+    <View style={[styles.root, { backgroundColor: "#0A0908" }]}>
+      <LuxuryBackground />
       <ScrollView
         contentContainerStyle={[
           styles.scroll,

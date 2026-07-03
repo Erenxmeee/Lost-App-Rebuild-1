@@ -12,6 +12,7 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import LuxuryBackground from "@/components/LuxuryBackground";
 import { useApp } from "@/context/AppContext";
 import { useColors } from "@/hooks/useColors";
 import type { DailyCheckIn } from "@/context/AppContext";
@@ -112,7 +113,8 @@ export default function CheckInScreen() {
     score >= 80 ? colors.gold : score >= 50 ? colors.accent : "#FF6B35";
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background }]}>
+    <View style={[styles.root, { backgroundColor: "#0A0908" }]}>
+      <LuxuryBackground />
       <ScrollView
         contentContainerStyle={[
           styles.scroll,

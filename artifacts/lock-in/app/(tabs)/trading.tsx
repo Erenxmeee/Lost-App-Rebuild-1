@@ -15,6 +15,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import JournalModal from "@/components/JournalModal";
+import LuxuryBackground from "@/components/LuxuryBackground";
 import ProgressRing from "@/components/ProgressRing";
 import TradingCalendar from "@/components/TradingCalendar";
 import { useApp } from "@/context/AppContext";
@@ -79,7 +80,8 @@ export default function TradingScreen() {
   }
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background }]}>
+    <View style={[styles.root, { backgroundColor: "#0A0908" }]}>
+      <LuxuryBackground />
       <ScrollView
         contentContainerStyle={[styles.scroll, { paddingTop: topPad + 16, paddingBottom: 120 }]}
         showsVerticalScrollIndicator={false}

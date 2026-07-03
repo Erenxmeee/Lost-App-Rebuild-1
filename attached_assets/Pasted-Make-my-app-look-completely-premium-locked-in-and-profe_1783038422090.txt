@@ -1,0 +1,96 @@
+Make my app look completely premium, locked-in, and professional.
+
+The current background is still boring. Remove it completely. I want a totally new luxury background that feels like a private trading command room.
+
+Use one of these styles:
+
+1. Dark obsidian marble with moving gold veins
+2. Luxury black stone with soft spotlight
+3. Premium glass room with depth and reflections
+4. Dark liquid metal background
+5. Cinematic trading mission-control environment
+
+The background must NOT be plain black.
+It must have depth, motion, light, texture, and luxury.
+
+Make the whole app feel:
+- Premium
+- Unique
+- Expensive
+- Smooth
+- Realistic
+- Animated
+- Professional
+- Locked in
+- Not generic
+
+Add:
+- Smooth animated background
+- Glassmorphism panels
+- Gold reflection effects
+- Floating particles
+- Soft light rays
+- Moving shadows
+- Premium card hover effects
+- Animated numbers
+- Smooth page transitions
+- Luxury loading screen
+- Better mobile layout
+- Better bottom navigation
+- More polished dashboard
+- No cheap neon
+- No boring circles
+- No template design
+
+IMPORTANT FUNCTIONAL REQUIREMENTS:
+
+Fix the user progress system completely.
+
+When a new user logs in for the first time:
+- Their journey must start from Day 1
+- Their stats must start from 0
+- Their trades must start from 0
+- Their win rate must start from 0
+- Their streak must start from 0
+- Their journal must be empty
+- Their progress must be unique to that user
+
+When the same user logs in again:
+- Never reset their progress
+- Never reset them back to Day 1
+- Never delete their data
+- Always load their saved journey
+- Auto-update current day based on their original start date
+
+Day formula:
+currentDay = difference between today and userStartDate + 1
+
+Store userStartDate permanently in database/localStorage.
+Do not overwrite it after first creation.
+
+Every user must have separate saved data:
+- profile
+- start date
+- day count
+- streak
+- trades
+- PnL
+- journal
+- screenshots
+- calendar
+- tasks
+- progress
+- settings
+
+Everything must run smoothly and automatically.
+
+The app must work after:
+- refresh
+- logout
+- login again
+- closing browser
+- reopening browser
+
+Make sure no data is lost throughout the user journey.
+
+The final app should feel like a luxury AI trading operating system, not a normal dashboard.

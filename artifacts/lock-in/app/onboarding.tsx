@@ -15,6 +15,7 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import LuxuryBackground from "@/components/LuxuryBackground";
 import { useApp } from "@/context/AppContext";
 
 const { height } = Dimensions.get("window");
@@ -99,7 +100,8 @@ export default function OnboardingScreen() {
   const bottomPad = Platform.OS === "web" ? 40 : insets.bottom + 24;
 
   return (
-    <View style={[styles.root, { backgroundColor: BG }]}>
+    <View style={[styles.root, { backgroundColor: "#0A0908" }]}>
+      <LuxuryBackground />
       {/* Scanlines */}
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
         {Array.from({ length: 30 }, (_, i) => (

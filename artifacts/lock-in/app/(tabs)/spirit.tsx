@@ -13,6 +13,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle } from "react-native-svg";
+import LuxuryBackground from "@/components/LuxuryBackground";
 import { useApp } from "@/context/AppContext";
 import type { PrayerToday } from "@/context/AppContext";
 import { useColors } from "@/hooks/useColors";
@@ -104,7 +105,8 @@ export default function SpiritScreen() {
   }
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background }]}>
+    <View style={[styles.root, { backgroundColor: "#0A0908" }]}>
+      <LuxuryBackground />
       {/* Scanlines */}
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
         {Array.from({ length: 28 }, (_, i) => (
