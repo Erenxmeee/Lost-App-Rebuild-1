@@ -81,6 +81,20 @@ function serveLandingPage(req, res, landingPageTemplate, appName) {
   res.end(html);
 }
 
+function serveWebApp(res) {
+  const indexPath = path.join(STATIC_ROOT, "index.html");
+
+  if (!fs.existsSync(indexPath)) {
+    res.writeHead(404, { "content-type": "text/plain" });
+    res.end("Web build not found. Run the build script first.");
+    return;
+  }
+
+  const content = fs.readFileSync(indexPath);
+  res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+  res.end(content);
+}
+
 function serveStaticFile(urlPath, res) {
   const safePath = path.normalize(urlPath).replace(/^(\.\.(\/|\\|$))+/, "");
   const filePath = path.join(STATIC_ROOT, safePath);
@@ -92,6 +106,14 @@ function serveStaticFile(urlPath, res) {
   }
 
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+    // SPA fallback: client-side routes (e.g. /trading) have no matching
+    // static file. If the request has no file extension, it's a route,
+    // not a missing asset — hand it to the web app's index.html so
+    // expo-router's client navigation can take over.
+    if (!path.extname(safePath)) {
+      return serveWebApp(res);
+    }
+
     res.writeHead(404);
     res.end("Not Found");
     return;
@@ -122,8 +144,12 @@ const server = http.createServer((req, res) => {
     }
 
     if (pathname === "/") {
-      return serveLandingPage(req, res, landingPageTemplate, appName);
+      return serveWebApp(res);
     }
+  }
+
+  if (pathname === "/expo-go") {
+    return serveLandingPage(req, res, landingPageTemplate, appName);
   }
 
   serveStaticFile(pathname, res);

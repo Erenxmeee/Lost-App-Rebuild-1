@@ -25,6 +25,7 @@
       "permissions": ["READ_EXTERNAL_STORAGE", "CAMERA"]
     },
     "web": {
+      "output": "single",
       "favicon": "./assets/images/icon.png",
       "backgroundColor": "#080810",
       "themeColor": "#F0C040",

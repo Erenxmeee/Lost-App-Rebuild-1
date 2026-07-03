@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { spawn } = require("child_process");
+const { spawn, execSync } = require("child_process");
 const { Readable } = require("stream");
 const { pipeline } = require("stream/promises");
 
@@ -71,6 +71,33 @@ function getDeploymentDomain() {
     "ERROR: No deployment domain found. Set REPLIT_INTERNAL_APP_DOMAIN, REPLIT_DEV_DOMAIN, or EXPO_PUBLIC_DOMAIN",
   );
   process.exit(1);
+}
+
+function buildWebExport() {
+  console.log("Exporting web build (this powers the browser-facing site)...");
+
+  const tmpOutDir = path.join(projectRoot, ".web-export-tmp");
+  if (fs.existsSync(tmpOutDir)) {
+    fs.rmSync(tmpOutDir, { recursive: true, force: true });
+  }
+
+  execSync(
+    `pnpm exec expo export --platform web --output-dir ${JSON.stringify(tmpOutDir)}`,
+    { cwd: projectRoot, stdio: "inherit" },
+  );
+
+  const staticBuild = path.join(projectRoot, "static-build");
+  fs.mkdirSync(staticBuild, { recursive: true });
+
+  for (const entry of fs.readdirSync(tmpOutDir)) {
+    fs.cpSync(path.join(tmpOutDir, entry), path.join(staticBuild, entry), {
+      recursive: true,
+      force: true,
+    });
+  }
+
+  fs.rmSync(tmpOutDir, { recursive: true, force: true });
+  console.log("Web export copied into static-build/");
 }
 
 function prepareDirectories(timestamp) {
@@ -516,6 +543,7 @@ async function main() {
   const timestamp = `${Date.now()}-${process.pid}`;
 
   prepareDirectories(timestamp);
+  buildWebExport();
   clearMetroCache();
 
   await startMetro(domain, expoPublicReplId);
